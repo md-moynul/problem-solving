@@ -6,6 +6,9 @@
  * @return {boolean}
  */
 function isLeapYear(year) {
+    if(typeof year !== "number"){
+        return
+    }
     if ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) {
         return true;
     } else {
@@ -19,6 +22,16 @@ function isLeapYear(year) {
  * @return {number[]}
  */
 function generateFibonacci(n) {
+    if(typeof n !== "number"){
+        return
+    }
+   if(n === 0){
+    return []
+   }else if(n === 1){
+    return [0]
+   }else if(n === 2){
+    return [0,1]
+   }
     const returnArr = [0, 1]
     let preius = 0;
     let current = 1;
@@ -38,6 +51,9 @@ function generateFibonacci(n) {
  * @return {number}
  */
 function findGCD(a, b) {
+    if(typeof a !== "number" || typeof a !== "number" ){
+        return
+    }
     let GCDOfA = []
     let GCDOfB = []
     for (let i = 1; i <= a; i++) {
@@ -69,19 +85,14 @@ function findGCD(a, b) {
  * @return {number}
  */
 function findLCM(a, b) {
-    if (a == 0 || b == 0) {
+    if (typeof a !== "number" || typeof b !== "number") {
         return
     }
-    let multipleA = a;
-    let multipleB = b;
-    while (multipleA !== multipleB) {
-        if (multipleA < multipleB) {
-            multipleA += a;
-        } else {
-            multipleB += b;
-        }
+    if (a === 0 || b === 0) {
+        return 0
     }
-    return multipleA
+    const gcd = findGCD(a, b);
+    return (a * b) / gcd;
 }
 
 
@@ -92,11 +103,16 @@ function findLCM(a, b) {
  * @return {boolean}
  */
 function isPrime(num) {
-    if (num % 2 === 1) {
-        return true
-    } else {
-        return false
+    if(typeof num !== "number"){
+        return
     }
+    if (num <= 1) return false;
+    for (let i = 2; i < num; i++) {
+        if (num % i == 0) {
+            return false
+        }
+    }
+    return true
 }
 
 // 06. Merge Two Sorted Arrays into One Sorted Array
@@ -138,7 +154,7 @@ function mergeSortedArrays(arr1, arr2) {
 function findMedian(nums) {
     const shoredArr = nums.sort((a, b) => a - b)
     const n = shoredArr.length;
-   if (n % 2 === 1) {
+    if (n % 2 === 1) {
         return shoredArr[Math.floor(n / 2)];
     } else {
 
@@ -193,7 +209,7 @@ function findMode(arr) {
     for (let j = 0; j < keys.length; j++) {
         if (arrObj[keys[j]] > maxCount) {
             maxCount = arrObj[keys[j]]
-            mode = keys[j]
+            mode = Number(keys[j])
         }
 
     }
@@ -232,7 +248,7 @@ function naturalSort(arr) {
         return chunks;
     }
 
-    
+
     function compare(a, b) {
         let chunksA = getChunks(a);
         let chunksB = getChunks(b);
@@ -243,7 +259,7 @@ function naturalSort(arr) {
             let itemB = chunksB[i];
 
             if (itemA !== itemB) {
-               
+
                 if (typeof itemA === 'number' && typeof itemB === 'number') {
                     return itemA - itemB;
                 }
@@ -267,6 +283,3 @@ function naturalSort(arr) {
     return arr;
 }
 
-
-const input = ["file10.txt", "file2.txt", "file1.txt"];
-console.log(naturalSort(input)); 
